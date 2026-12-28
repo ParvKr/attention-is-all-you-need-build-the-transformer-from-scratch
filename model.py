@@ -25,8 +25,16 @@ def build_id_to_token_vocab(token_to_id):
     # TODO: build the inverse id-to-token dictionary from token_to_id
     return {v:k for k, v in token_to_id.items()}
 
-# Step 3 - encode_sentence_to_ids (not yet solved)
-# TODO: implement
+# Step 3 - encode_sentence_to_ids
+def encode_sentence_to_ids(sentence, token_to_id, unk_token='<unk>'):
+    # TODO: convert whitespace tokens of `sentence` to ids via `token_to_id`, using `unk_token`'s id for OOV
+    encoding = []
+    for x in sentence.split():
+        if x in token_to_id:
+            encoding.append(token_to_id[x])
+        else:
+            encoding.append(token_to_id[unk_token])
+    return encoding
 
 # Step 4 - decode_ids_to_tokens (not yet solved)
 # TODO: implement
